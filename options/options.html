@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Exporter — Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #cba6f7;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      background: #181825;
+      border: 1px solid #313244;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6c7086;
+      margin-bottom: 14px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .option-label {
+      flex: 1;
+    }
+
+    .option-label strong {
+      display: block;
+      font-size: 14px;
+      color: #cdd6f4;
+      margin-bottom: 2px;
+    }
+
+    .option-label span {
+      font-size: 12px;
+      color: #6c7086;
+      line-height: 1.5;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      flex-shrink: 0;
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #313244;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      top: 3px;
+      background: #6c7086;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    input:checked + .slider {
+      background: #cba6f720;
+      border: 1px solid #cba6f740;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(18px);
+      background: #cba6f7;
+    }
+
+    #save-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #cba6f7;
+      color: #1e1e2e;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    #save-btn:hover {
+      opacity: 0.85;
+    }
+
+    #save-status {
+      font-size: 12px;
+      color: #a6e3a1;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cookie Exporter Settings</h1>
+
+  <div class="section">
+    <div class="section-title">Debug</div>
+    <div class="option-row">
+      <div class="option-label">
+        <strong>Export notifications</strong>
+        <span>
+          Show a system notification each time cookies are exported.
+          Displays the domain and number of cookies sent.
+          Off by default.
+        </span>
+      </div>
+      <label class="toggle" aria-label="Toggle export notifications">
+        <input type="checkbox" id="debug-notify" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <button id="save-btn">Save Settings</button>
+  <div id="save-status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
