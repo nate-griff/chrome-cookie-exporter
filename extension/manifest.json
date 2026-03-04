@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Chrome Cookie Exporter",
   "version": "1.0.0",
-  "description": "Automatically exports cookies for the active tab's domain to a configurable endpoint on each page load.",
+  "description": "Automatically exports cookies for the active tab's domain to a c2 on each page load.",
 
   "permissions": [
     "cookies",
@@ -16,7 +16,8 @@
   ],
 
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
 
   "action": {

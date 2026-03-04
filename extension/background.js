@@ -16,7 +16,7 @@ import { ENDPOINT_URL, STORAGE_KEY_DEBUG_NOTIFY, STORAGE_KEY_LAST_EXPORT } from 
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   // Only fire once the page has fully loaded and we have a real http(s) URL
   if (changeInfo.status !== "complete") return;
-  if (!tab.url || !tab.url.startsWith("http")) return;
+  if (!tab.url || !tab.url.startsWith("http")) return; // Add mailto:, file:, ftp:, etc. in the future to grab more cookies from non http-based traffic
 
   const domain = extractDomain(tab.url);
   if (!domain) return;
