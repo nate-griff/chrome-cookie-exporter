@@ -5,7 +5,7 @@ A Manifest V3 Chrome extension for academic research that automatically captures
 ---
 
 ## Project Structure
-
+  
 ```
 chrome-cookie-exporter/
 ├── manifest.json            # MV3 manifest — permissions, service worker, popup, options
